@@ -184,7 +184,7 @@ export interface SingleJobOptions {
    * (`complete`, `incomplete`, or `review`) or `maxPollMs` elapses.
    */
   poll?: boolean;
-  /** Maximum total milliseconds to poll before throwing `TimeoutError`. Defaults to `180000`. */
+  /** Maximum total milliseconds to poll before throwing `TimeoutError`. Defaults to `300000`. */
   maxPollMs?: number;
   /** Delay between poll requests in milliseconds. Defaults to `1000`. */
   pollIntervalMs?: number;

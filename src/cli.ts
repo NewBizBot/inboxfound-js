@@ -274,7 +274,7 @@ Examples:
   inboxfound rescue leads.csv --output rescued.csv
 
 Docs:    https://inboxfound.com/integrations/sdk
-Support: jarvis@newbizbot.ai`;
+Support: https://inboxfound.com/integrations/sdk`;
 }
 
 export async function runCli(

@@ -1,9 +1,9 @@
 {
   "name": "inboxfound",
   "version": "1.0.0",
-  "description": "Official zero-dependency TypeScript / Node.js SDK and CLI for InboxFound — B2B email finder, SMTP verifier, and Catch-All Second-Pass resolution.",
+  "description": "Find work emails and verify B2B email lists. Preview catch-all CSVs offline with the InboxFound CLI or use the zero-dependency TypeScript SDK.",
   "license": "MIT",
-  "author": "NewBizBot, Inc. <jarvis@newbizbot.ai>",
+  "author": "NewBizBot, Inc.",
   "type": "module",
   "engines": {
     "node": ">=18.0.0"
@@ -54,7 +54,10 @@
     "smtp",
     "sdk",
     "cli",
-    "typescript"
+    "typescript",
+    "email-validator",
+    "email-lookup",
+    "csv"
   ],
   "homepage": "https://inboxfound.com/integrations/sdk",
   "repository": {
@@ -62,8 +65,7 @@
     "url": "git+https://github.com/NewBizBot/inboxfound-js.git"
   },
   "bugs": {
-    "url": "https://github.com/NewBizBot/inboxfound-js/issues",
-    "email": "jarvis@newbizbot.ai"
+    "url": "https://github.com/NewBizBot/inboxfound-js/issues"
   },
   "scripts": {
     "build": "node scripts/build.mjs",

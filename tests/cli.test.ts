@@ -29,7 +29,7 @@ describe("InboxFound CLI", () => {
     expect(await runCli(["--help"], h.io)).toBe(0);
     expect(h.out.join("\n")).toContain("rescue <input.csv>");
     expect(h.out.join("\n")).toContain("inboxfound rescue leads.csv --dry-run");
-    expect(h.out.join("\n")).toContain("jarvis@newbizbot.ai");
+    expect(h.out.join("\n")).toContain("https://inboxfound.com/integrations/sdk");
 
     const v = makeIo();
     expect(await runCli(["--version"], v.io)).toBe(0);

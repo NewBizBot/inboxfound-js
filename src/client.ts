@@ -202,7 +202,7 @@ export class InboxFound {
    *
    * Defaults to `wait: true` and `poll: true` — automatically polls `GET /api/v1/jobs/:id?wait=true`
    * if the initial response is still `queued` or `running` until a terminal state
-   * (`complete`, `incomplete`, or `review`) or `maxPollMs` (default 180s).
+   * (`complete`, `incomplete`, or `review`) or `maxPollMs` (default 300s).
    */
   async find(input: FindInput, options: FindOptions = {}): Promise<FindJob> {
     const payload = this.buildFindPayload(input);
