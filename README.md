@@ -30,7 +30,7 @@ npx github:NewBizBot/inboxfound-js --help
 # npx inboxfound --help
 ```
 
-> **Catch-all latency note:** Standard SMTP checks finish in seconds; catch-all second-pass checks average ~89s median (p95 ~194s). The SDK defaults to a **300s** single-job poll window (`maxPollMs: 300_000`) so slow catch-all jobs settle cleanly.
+> **Catch-all latency note:** Standard SMTP checks finish in seconds; catch-all second-pass checks typically take ~1–2 minutes. The SDK defaults to a **300s** single-job poll window (`maxPollMs: 300_000`) so slow catch-all jobs settle cleanly.
 
 Set your server-side API key:
 
@@ -159,24 +159,6 @@ inboxfound verify rachel@example.com [--upstream-status catch_all] [--only-catch
 inboxfound job <job_id> [--wait] [--json]
 inboxfound rescue <input.csv> [--output rescued.csv] [--email-col email] [--status-col status] [--dry-run] [--json]
 ```
-
----
-
-## Verified Catch-All Second-Pass Benchmark (December 11, 2026)
-
-Live blind production benchmark across **246 jobs** (176 real SMTP catch-all & enterprise-gateway targets + 70 blind fabricated nonexistent controls paired on the exact same domains, 100.0% completion, zero paid third-party vendor calls):
-
-| Stratum | Real Sample | Resolved `valid` | Unresolved (`$0.00` billed) | Blind Control FP Rate |
-|---|---:|---:|---:|---:|
-| **Google Workspace (SMTP catch-all)** | 60 | **59 / 60 (98.3%)** | 1 (`catch_all`) | **0 / 20 (0.0%)** |
-| **Microsoft 365 (SMTP catch-all)** | 39 | **37 / 39 (94.9%)** | 2 (`catch_all`) | **0 / 20 (0.0%)** |
-| **Enterprise Gateways (Proofpoint / Barracuda / Mimecast)** | 40 | **39 / 40 (97.5%)** | 1 (`unknown`) | **0 / 15 (0.0%)** |
-| — Proofpoint | 28 | 27 / 28 (96.4%) | 1 | — |
-| — Barracuda | 7 | 7 / 7 (100.0%) | 0 | — |
-| — Mimecast | 5 | 5 / 5 (100.0%) | 0 | — |
-| **Custom MX (GWS/M365-backed)** | 15 | **15 / 15 (100.0%)** | 0 | **0 / 15 (0.0%)** |
-| **Opaque Self-Hosted Catch-All** | 12 | 0 / 12 (0.0%) | 12 (`$0.00` — refuses to guess) | *(same 15 controls)* |
-| **Blind Fabricated Negative Controls** | **70** | **0 false positives** | **69 held + 1 `invalid`** | **0 / 70 (0.0%)** |
 
 ---
 
