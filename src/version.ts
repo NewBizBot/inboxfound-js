@@ -1,0 +1,13 @@
+export const SDK_VERSION = "1.0.0";
+export const DEFAULT_BASE_URL = "https://inboxfound.com";
+export const DEFAULT_USER_AGENT = `inboxfound-js/${SDK_VERSION}`;
+export const DEFAULT_TIMEOUT_MS = 45_000;
+export const DEFAULT_MAX_RETRIES = 3;
+export const DEFAULT_RETRY_BASE_DELAY_MS = 500;
+export const DEFAULT_SINGLE_MAX_POLL_MS = 180_000;
+export const DEFAULT_SINGLE_POLL_INTERVAL_MS = 1_000;
+export const DEFAULT_BATCH_MAX_POLL_MS = 300_000;
+export const DEFAULT_BATCH_POLL_INTERVAL_MS = 2_000;
+export const MAX_JOBS_BATCH_IDS = 20;
+export const MAX_BATCH_SUBMIT_ITEMS = 1_000;
+export const MAX_BATCH_SUBMIT_BYTES = 900_000;
