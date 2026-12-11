@@ -14,15 +14,23 @@ Documentation: [https://inboxfound.com/integrations/sdk](https://inboxfound.com/
 
 ## Installation
 
+Install directly from GitHub (works immediately in Node 18+, Bun, Deno, and Cloudflare Workers; builds ESM/CJS automatically on install):
+
 ```bash
-npm install inboxfound
+npm install github:NewBizBot/inboxfound-js
+# Once published to npm:
+# npm install inboxfound
 ```
 
 Or run the CLI directly with `npx`:
 
 ```bash
-npx inboxfound --help
+npx github:NewBizBot/inboxfound-js --help
+# Once published to npm:
+# npx inboxfound --help
 ```
+
+> **Catch-all latency note:** Standard SMTP checks finish in seconds; catch-all second-pass checks average ~89s median (p95 ~194s). The SDK defaults to a **300s** single-job poll window (`maxPollMs: 300_000`) so slow catch-all jobs settle cleanly.
 
 Set your server-side API key:
 
