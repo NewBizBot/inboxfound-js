@@ -15,7 +15,7 @@ Official, zero-runtime-dependency TypeScript / Node.js SDK and CLI for [InboxFou
 Run the versioned CLI with Node.js 18 or newer to see how many rows need a second check and the maximum they could cost. The preview reads your file locally, requires no API key and sends no rows to InboxFound.
 
 ```bash
-npx --package=https://github.com/NewBizBot/inboxfound-js/releases/download/v1.0.0/inboxfound-1.0.0.tgz inboxfound rescue leads.csv --dry-run
+npx --allow-remote=root --package=https://github.com/NewBizBot/inboxfound-js/releases/download/v1.0.0/inboxfound-1.0.0.tgz inboxfound rescue leads.csv --dry-run
 ```
 
 For a file with `email` and `status` columns, a `valid` row and an `invalid` row are skipped. A `catch_all` row and a `risky` row would cost at most $0.004 together. Blank or missing statuses make rows eligible, so check the preview before submitting.
@@ -23,10 +23,10 @@ For a file with `email` and `status` columns, a `valid` row and an `invalid` row
 ## Installation
 
 ```bash
-npm install https://github.com/NewBizBot/inboxfound-js/releases/download/v1.0.0/inboxfound-1.0.0.tgz
+npm install --allow-remote=root --ignore-scripts https://github.com/NewBizBot/inboxfound-js/releases/download/v1.0.0/inboxfound-1.0.0.tgz
 ```
 
-Use Node.js 18 or newer for the CLI. For live checks, [create an account](https://inboxfound.com/sign-up?utm_source=github&utm_medium=package&utm_campaign=sdk), create a scoped key and set `INBOXFOUND_API_KEY` in your server environment. Keep keys out of browser code.
+For npm 12, the flag allows direct tarball dependencies for this command. Use `npm ci --allow-remote=root` for clean installs from the resulting lockfile. For live checks, [create an account](https://inboxfound.com/sign-up?utm_source=github&utm_medium=package&utm_campaign=sdk), create a scoped key and set `INBOXFOUND_API_KEY` in your server environment. Keep keys out of browser code.
 
 > **Catch-all latency note:** Standard SMTP checks finish in seconds; catch-all second-pass checks typically take ~1–2 minutes. The SDK defaults to a **300s** single-job poll window (`maxPollMs: 300_000`) so slow catch-all jobs settle cleanly.
 
