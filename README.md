@@ -10,6 +10,8 @@ Official, zero-runtime-dependency TypeScript / Node.js SDK and CLI for [InboxFou
 
 [SDK guide](https://inboxfound.com/integrations/sdk?utm_source=github&utm_medium=package&utm_campaign=sdk) · [Get an API key](https://inboxfound.com/app/keys) · [Report a problem](https://github.com/NewBizBot/inboxfound-js/issues)
 
+[Connect to Claude](https://claude.ai/plugins/id/plugin_01HEw5ib4zvTAFjSdHye28Jp) · [Five Claude workflows](https://inboxfound.com/integrations/claude?utm_source=github&utm_medium=referral&utm_campaign=claude#workflows)
+
 ## Try a CSV locally
 
 Run the versioned CLI with Node.js 18 or newer to see how many rows need a second check and the maximum they could cost. The preview reads your file locally, requires no API key and sends no rows to InboxFound.
