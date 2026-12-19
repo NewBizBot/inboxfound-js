@@ -71,7 +71,9 @@
     "build": "node scripts/build.mjs",
     "prepare": "npm run build",
     "typecheck": "bun check --no-script --threads=2 -p tsconfig.json",
-    "test": "vitest run",
+    "format": "bun fmt --no-script src tests",
+    "test:vitest": "vitest run",
+    "test": "bun test --isolate --max-concurrency=1 ./tests/",
     "test:watch": "vitest",
     "prepublishOnly": "npm run typecheck && npm run build && npm test"
   },

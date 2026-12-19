@@ -23,10 +23,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-          cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: bun install --frozen-lockfile --linker hoisted --ignore-scripts
 
       - name: Typecheck
         run: npm run typecheck
@@ -36,6 +35,7 @@ jobs:
 
       - name: Run unit tests
         run: npm test
+      - run: npm run test:vitest
 
       - name: CLI smoke test
         run: node bin/inboxfound.mjs --help > /dev/null && node bin/inboxfound.mjs --version
