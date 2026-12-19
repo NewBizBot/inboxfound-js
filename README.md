@@ -211,3 +211,9 @@ All errors extend `InboxFoundError` (carrying `.status`, `.code`, `.requestId`, 
 
 - [Documentation](https://docs.inboxfound.com) · [Issues](https://github.com/NewBizBot/inboxfound-js/issues)
 - License: [MIT](./LICENSE) — Copyright (c) 2026 NewBizBot, Inc.
+
+## Local development with Bun 1.5
+
+Use `bun install --frozen-lockfile --linker hoisted --ignore-scripts` for development. Keep the npm lockfile for Node workflows. After changing dependencies with npm, regenerate `bun.lock` with `bun pm migrate --force` and commit both lockfiles.
+
+Build first with `npm run build`. Run `npm test` for isolated Bun tests or `npm run test:vitest` for Node compatibility. Use `bun run format` to format source files.
